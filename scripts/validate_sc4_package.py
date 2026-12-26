@@ -30,6 +30,24 @@ def validate_file(path: Path):
         raw = db.read_entry(e, decompress=True)
         if t == TID_FSH and raw[:4] != b"SHPI":
             bad_entries += 1
+        elif t == TID_S3D:
+            if raw[:4] != b"3DMD":
+                bad_entries += 1
+            else:
+                pos = 8
+                vtotal = 0
+                while pos < len(raw):
+                    tag, sz = struct.unpack_from("<4sI", raw, pos)
+                    if tag == b"VERT":
+                        groups = struct.unpack_from("<I", raw, pos + 8)[0]
+                        vp = pos + 12
+                        for _ in range(groups):
+                            _, vc, _ = struct.unpack_from("<HHI", raw, vp)
+                            vtotal += vc
+                            vp += 8 + vc * 20
+                    pos += sz
+                if vtotal < 3:
+                    bad_entries += 1
         elif t == TID_EXEMPLAR and not (raw.startswith(b"EQZB") or raw.startswith(b"EQZT")):
             bad_entries += 1
         elif t == TID_PNG and raw[:8] != b"\x89PNG\r\n\x1a\n":

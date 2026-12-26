@@ -808,6 +808,7 @@ def export_sliced_lod_obj(scene, cam_obj, lod_corners, w_px, h_px, px_per_m, zoo
     temp_objs = []
     temp_mats = []
     temp_coll = bpy.data.collections.new("tmp_lod_export")
+    bpy.context.scene.collection.children.link(temp_coll)
     tile_list = []
 
     count = 0
@@ -868,6 +869,7 @@ def export_sliced_lod_obj(scene, cam_obj, lod_corners, w_px, h_px, px_per_m, zoo
         bpy.data.meshes.remove(ob.data)
     for m in temp_mats:
         bpy.data.materials.remove(m)
+    bpy.context.scene.collection.children.unlink(temp_coll)
     bpy.data.collections.remove(temp_coll)
     return obj_path, tile_list
 
