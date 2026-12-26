@@ -2,24 +2,21 @@
 
 Developer: **Kara Production**
 
-## V0.1 — Istanbul & Ankara Icons
+## V0.1 — Istanbul & Ankara Icons (Completed)
 - [x] Project setup, Steam/Plugins detection, BAT4Blender calibration, read-only Maxis Landmark analyzer
-- [x] **Galata Kulesi (Galata Tower)** — V0.1 prototype (awaiting user visual approval & in-game test)
-- [ ] **Kız Kulesi (Maiden's Tower)** — *Locked until Galata Kulesi visual approval*
-  - Water-placeable landmark, island foundation, pier and perimeter walls, night lighting, water-depth investigation, optional compact island variant
-- [ ] **Anıtkabir** — *Locked until Galata Kulesi visual approval*
-  - Mausoleum, Road of Lions (Aslanlı Yol), Ceremonial Plaza (Tören Meydanı), colonnades, stairs, Turkish flag, landscaping
-  - Full campus lot + compact lot variant
+- [x] **Galata Kulesi (Galata Tower)** — Passed in-game testing & approved
+- [x] **Kız Kulesi (Maiden's Tower)** — Water-placeable (`0x88EDC79C = 0x02`) + standalone `KizKulesiKara` land alternative
+- [x] **Anıtkabir** — Full `5×4` campus (`Anitkabir`) + compact `3×3` urban lot (`AnitkabirKompakt`)
 
-## V0.2 — Historic Squares & Towers
-- [ ] **Sultanahmet Camii (Blue Mosque)**
-- [ ] **Ayasofya (Hagia Sophia)**
-- [ ] **İzmir Saat Kulesi (İzmir Clock Tower)**
-- [ ] **Atakule**
+## V0.2 — Historic Mosques & Towers (Completed)
+- [x] **Ayasofya (Hagia Sophia)**
+- [x] **Sultanahmet Camii (Blue Mosque)**
+- [x] **İzmir Saat Kulesi (İzmir Clock Tower)**
+- [x] **Atakule**
 
-## V0.3 — Palaces, Stations & Modern Icons
-- [ ] **Dolmabahçe Sarayı (Dolmabahçe Palace)**
-- [ ] **Haydarpaşa Garı (Haydarpaşa Train Station)**
-- [ ] **Selimiye Camii (Selimiye Mosque)**
-- [ ] **Sazova Masal Şatosu (Sazova Fairy Tale Castle)**
-- [ ] **Çamlıca Kulesi (Çamlıca Tower)**
+## V0.3 / V1.0 — Palaces, Stations & Modern Icons (Completed)
+- [x] **Dolmabahçe Sarayı (Dolmabahçe Palace)**
+- [x] **Haydarpaşa Garı (Haydarpaşa Station)** *(Landmark edition; functional transit-enabled rail station planned as optional future addon)*
+- [x] **Selimiye Camii (Selimiye Mosque)**
+- [x] **Sazova Masal Şatosu (Sazova Fairy Tale Castle)**
+- [x] **Çamlıca Kulesi (Çamlıca Tower)**

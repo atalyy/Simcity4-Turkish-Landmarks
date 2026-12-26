@@ -1,80 +1,73 @@
-# SC4 Turkish Landmarks Expansion Pack
+# SC4 Turkish Landmarks Expansion Pack — V1.0
 
 **Developer:** Kara Production  
 **Target:** SimCity 4 Deluxe Edition (Steam)  
-**Version:** `0.1.0-alpha.1` (Galata Kulesi visual approval prototype)
+**Version:** `1.0.0` (12 Turkish Landmarks / 14 Modular Packages)
 
-A modular landmark expansion pack bringing Turkey's iconic historical, cultural, and architectural monuments to **SimCity 4 Deluxe Edition**, calibrated directly to **BAT4Blender** camera angles and **Maxis** color/luminance/contrast standards so every landmark blends seamlessly into the original game.
+A comprehensive landmark expansion pack bringing **12 of Turkey's most iconic historical, cultural, and architectural monuments** to **SimCity 4 Deluxe Edition**, calibrated directly to **BAT4Blender** camera angles (4 rotations × 5 zoom levels) and **Maxis** color, luminance, and **MaxisNite** lighting standards.
 
 ---
 
-## V0.1 Prototype — Galata Kulesi (Galata Tower)
+## Included Landmarks (12 Monuments · 14 Independent Modules)
 
-> **Status:** Built, statically validated, and installed for review. **Awaiting user visual approval** before starting Kız Kulesi and Anıtkabir. In-game checks are marked **Pending In-Game Testing**.
+### V0.1 — Istanbul & Ankara Icons
 
-| High-Res Day | High-Res MaxisNite | Architectural Detail |
+| Galata Kulesi *(Approved In-Game)* | Kız Kulesi *(Water + Land Alt)* | Anıtkabir *(Full 5×4 + Compact 3×3)* |
 | :---: | :---: | :---: |
-| ![Galata Tower Day](previews/galata_kulesi/galata_hero_day.png) | ![Galata Tower MaxisNite](previews/galata_kulesi/galata_hero_night.png) | ![Galata Tower Detail](previews/galata_kulesi/galata_detail_top.png) |
+| ![Galata Kulesi](previews/galata_kulesi/galata_hero_day.png) | ![Kız Kulesi](previews/kiz_kulesi/kiz_kulesi_hero_day.png) | ![Anıtkabir](previews/anitkabir/anitkabir_hero_day.png) |
 
-### All 4 Camera Rotations (Game Scale Zoom 5 — Day)
-![4 Rotations](previews/galata_kulesi/galata_4rotations_z5_day.png)
+### V0.2 — Historic Mosques & Towers
 
-### Day vs MaxisNite (Game Scale Zoom 5)
-![Day vs Night](previews/galata_kulesi/galata_day_vs_night_z5.png)
+| Ayasofya | Sultanahmet Camii | İzmir Saat Kulesi | Atakule |
+| :---: | :---: | :---: | :---: |
+| ![Ayasofya](previews/ayasofya/ayasofya_hero_day.png) | ![Sultanahmet Camii](previews/sultanahmet_camii/sultanahmet_camii_hero_day.png) | ![İzmir Saat Kulesi](previews/izmir_saat_kulesi/izmir_saat_kulesi_hero_day.png) | ![Atakule](previews/atakule/atakule_hero_day.png) |
 
-### All 5 Zoom Levels (Z1 – Z5)
-![5 Zooms](previews/galata_kulesi/galata_5zooms_south_day.png)
+### V0.3 — Palaces, Stations & Modern Landmarks
 
-### Specifications
-- **Real Proportions:** 62.59 m conical roof peak (66.6 m with gilded Ottoman alem finial), 16.45 m outer base diameter.
-- **Lot Size:** `2×2` tiles (32 m × 32 m), ploppable only (`GrowthStage = 0xFF`).
-- **Menu Category:** Landmarks (native SC4 menu, custom 4-state `176×44` icon).
-- **Cost / Upkeep / Bulldoze:** §45,000 / §120 mo / §4,000
-- **Utilities:** Power `18`, Water `12`
-- **Effects:** Landmark Effect `55 / 22`, Park Effect `25 / 16`
-- **TGI Namespace:** `0x9B400100` (model S3D/FSH), `0x9B400101` (exemplars & bilingual LTEXT)
+| Dolmabahçe Sarayı | Haydarpaşa Garı | Selimiye Camii | Sazova Masal Şatosu | Çamlıca Kulesi |
+| :---: | :---: | :---: | :---: | :---: |
+| ![Dolmabahçe Sarayı](previews/dolmabahce_sarayi/dolmabahce_sarayi_hero_day.png) | ![Haydarpaşa Garı](previews/haydarpasa_gari/haydarpasa_gari_hero_day.png) | ![Selimiye Camii](previews/selimiye_camii/selimiye_camii_hero_day.png) | ![Sazova Masal Şatosu](previews/sazova_satosu/sazova_satosu_hero_day.png) | ![Çamlıca Kulesi](previews/camlica_kulesi/camlica_kulesi_hero_day.png) |
 
 ---
 
-## Maxis Graphics Calibration
-Original Maxis landmarks (`Big Ben`, `Taj Mahal`) were inspected locally in read-only mode to calibrate lighting and palette (no game assets are redistributed):
+## Specifications & Unique TGI Registry
 
-- **Maxis Big Ben (Z5 S):** Mean RGB `(112.7, 97.5, 87.3)` · Luminance `100.0` · Saturation `0.26`
-- **Galata Kulesi (Ours, Day Z5 S):** Mean RGB `(102.6, 96.3, 86.9)` · Luminance `97.0` · Saturation `0.20`
+| Module | Milestone | Lot | Plop / Upkeep / Bulldoze | Landmark / Park Effect | Model GID | In-Game Status |
+| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
+| `GalataKulesi` | V0.1 | 2×2 | §45,000 / §120 / §4,000 | 55/22 · 25/16 | `0x9B400100` | **Passed & Approved** |
+| `KizKulesi` *(Water/Land)* | V0.1 | 2×2 | §48,000 / §135 / §4,500 | 60/24 · 22/14 | `0x9B400200` | Pending In-Game Testing |
+| `KizKulesiKara` *(Land Alt)* | V0.1 | 2×2 | §48,000 / §135 / §4,500 | 60/24 · 22/14 | `0x9B400E00` | Pending In-Game Testing |
+| `Anitkabir` *(Full Campus)* | V0.1 | 5×4 | §95,000 / §220 / §9,000 | 85/32 · 45/26 | `0x9B400300` | Pending In-Game Testing |
+| `AnitkabirKompakt` *(Compact)* | V0.1 | 3×3 | §72,000 / §175 / §6,500 | 75/28 · 38/22 | `0x9B400D00` | Pending In-Game Testing |
+| `Ayasofya` | V0.2 | 4×4 | §120,000 / §260 / §12,000 | 95/36 · 35/20 | `0x9B400400` | Pending In-Game Testing |
+| `SultanahmetCamii` | V0.2 | 4×4 | §110,000 / §240 / §11,000 | 90/34 · 40/22 | `0x9B400500` | Pending In-Game Testing |
+| `IzmirSaatKulesi` | V0.2 | 1×1 | §22,000 / §65 / §2,000 | 40/18 · 30/16 | `0x9B400600` | Pending In-Game Testing |
+| `Atakule` | V0.2 | 2×2 | §55,000 / §150 / §5,000 | 65/28 · 20/14 | `0x9B400700` | Pending In-Game Testing |
+| `DolmabahceSarayi` | V0.3 | 5×3 | §135,000 / §300 / §13,500 | 95/38 · 50/28 | `0x9B400800` | Pending In-Game Testing |
+| `HaydarpasaGari` | V0.3 | 4×3 | §82,000 / §190 / §8,000 | 75/28 · 24/16 | `0x9B400900` | Pending In-Game Testing |
+| `SelimiyeCamii` | V0.3 | 4×4 | §105,000 / §225 / §10,500 | 92/34 · 38/22 | `0x9B400A00` | Pending In-Game Testing |
+| `SazovaSatosu` | V0.3 | 3×3 | §62,000 / §145 / §6,000 | 70/26 · 48/24 | `0x9B400B00` | Pending In-Game Testing |
+| `CamlicaKulesi` | V0.3 | 2×2 | §90,000 / §210 / §8,500 | 80/32 · 22/16 | `0x9B400C00` | Pending In-Game Testing |
+
+> **Global Static Validation:** 14/14 modules passed · 1,690 unique non-DIR TGIs · 0 cross-module collisions · 20 non-empty S3Ds per module · Day + MaxisNite FSH verified.
 
 ---
 
 ## Installation
 
+All 14 modules are independent and can be installed together or individually into:
+`Documents\SimCity 4\Plugins\KaraProduction\TurkishLandmarks\<ModuleName>\`
+
 ```powershell
-# Install built module(s) into Documents\SimCity 4\Plugins\KaraProduction\TurkishLandmarks
+# Install all 14 modules
 .\install.ps1
 
 # Install a single module
-.\install.ps1 -Module GalataKulesi
+.\install.ps1 -Module Ayasofya
 
-# Uninstall safely
+# Uninstall safely (never touches TurkishApartments or SC4-Advanced-Roads)
 .\uninstall.ps1
 ```
-
-Existing plugins (such as `TurkishApartments` and `SC4-Advanced-Roads`) are **never** modified.
-
-## Rebuilding from Source
-
-```powershell
-.\build.ps1 -Mode all
-```
-
-Requires Blender 4.5+ (portable or installed), Python 3.12+ with `pillow` and `numpy`, Java (for `fshgen`), and `fshgen.jar`.
-
----
-
-## Roadmap
-See [ROADMAP.md](ROADMAP.md) for the full V0.1 / V0.2 / V0.3 landmark plan.
-
-- **V0.1:** Galata Kulesi *(current prototype)* · Kız Kulesi *(locked)* · Anıtkabir *(locked)*
-- **V0.2:** Sultanahmet Camii · Ayasofya · İzmir Saat Kulesi · Atakule
-- **V0.3:** Dolmabahçe Sarayı · Haydarpaşa Garı · Selimiye Camii · Sazova Masal Şatosu · Çamlıca Kulesi
 
 ## Documentation
 - [CHANGELOG.md](CHANGELOG.md)
