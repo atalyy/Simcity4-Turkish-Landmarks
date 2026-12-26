@@ -83,7 +83,7 @@ def package_one(spec, install=True):
     cmd = [
         str(base.JAVA_EXE), "-jar", str(base.FSHGEN_JAR),
         "import", "--output", str(model_path), "--force",
-        "--with-BAT-models", "--format", "Dxt1", "--gid", f"0x{spec.ns:08x}",
+        "--with-BAT-models", "--format", "Dxt3", "--gid", f"0x{spec.ns:08x}",
     ]
     proc = subprocess.run(cmd, input="\n".join(files).encode("utf-8"), capture_output=True)
     if proc.returncode != 0:
