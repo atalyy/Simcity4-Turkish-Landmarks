@@ -35,15 +35,17 @@ MODEL_GID = 0x9B400100
 MODEL_BASE_IID = 0x00030000
 
 META_GID = 0x9B400101
+BLDG_GID = 0xCA386E22   # Standard Maxis Landmark Building Exemplar Group ID
+LOT_GID = 0xA8FBD372    # Standard Maxis LotConfig Exemplar Group ID (required for PlopLotConfig lookup)
 BLDG_EXEMPLAR_IID = 0x9B400110
 LOT_EXEMPLAR_IID = 0x9B400120
 NAME_LTEXT_IID = 0x9B400130
 DESC_LTEXT_IID = 0x9B400140
 ICON_PNG_IID = 0x9B400150
 
-# Verified read-only from SimCity_1.dat (Maxis Landmark parent cohort)
+# Verified read-only from SimCity_1.dat (Maxis Big Ben & Taj Mahal parent cohorts)
 LANDMARK_COHORT = (0x05342861, 0xCA386E22, 0x0A64ED55)
-LOT_COHORT = (0x00000000, 0x00000000, 0x00000000)
+LOT_COHORT = (0x05342861, 0xA8FBD372, 0xAA1B5001)
 
 
 class DBPFWriter:
@@ -227,31 +229,31 @@ def build_sc4desc(icon_path: Path):
     bldg_props = [
         prop_u32(0x00000010, 0x02),                                  # ExemplarType = Building
         prop_str(0x00000020, "Kara_GalataKulesi_Landmark"),          # ExemplarName
+        prop_s64(0x099AFACD, 4000),                                  # BulldozeCost
         prop_f32_list(0x27812810, [31.9, 66.8, 31.9]),               # OccupantSize (W, H, D)
         prop_u32_list(0x27812821, [TID_S3D, MODEL_GID, MODEL_BASE_IID]),  # RKT1 -> SC4Model
-        prop_u32(0x27812832, 0x03),                                  # Wealth = High
+        prop_u8(0x27812832, 0x03),                                   # Wealth = High (UINT8 matching Maxis)
         prop_s32_list(0x2781284F, [55, 22]),                         # LandmarkEffect (magnitude, radius)
         prop_s32_list(0x27812850, [25, 16]),                         # ParkEffect (magnitude, radius)
         prop_s32_list(0x27812851, [0, 1, 2, 0]),                     # Pollution (air, water, garbage, rad)
         prop_u32(0x27812854, 18),                                    # PowerConsumed
-        prop_u32(0xC8ED2D84, 12),                                    # WaterConsumed
-        prop_u32(0x27812857, 10),                                    # Flammability (low for stone)
-        prop_u32(0x27812858, 3),                                     # MaxFireStage
+        prop_u8(0x29244DB5, 10),                                     # Flammability (UINT8 matching Maxis)
+        prop_u8(0x49BEDA31, 3),                                      # MaxFireStage (UINT8 matching Maxis)
         prop_s64(0x49CAC341, 45000),                                 # PlopCost
-        prop_s64(0x099AFACD, 4000),                                  # BulldozeCost
-        prop_s64_list(0xEA54D286, [120]),                            # BudgetItemCost (monthly maintenance)
-        prop_u32(0x49BEDA31, 0x03),                                  # Demand/Stage marker
-        prop_u32(0x29244DB5, 0x0A),                                  # SFXDefaultPlopSound
-        prop_u32_list(0x8A416A99, [TID_LTEXT, META_GID, NAME_LTEXT_IID]),  # UserVisibleNameKey
-        prop_u32_list(0xCA416AB5, [TID_LTEXT, META_GID, DESC_LTEXT_IID]),  # ItemDescriptionKey
+        prop_f32_list(0x68EE9764, [1.0, 2.0, 0.0, 0.0]),             # Query/Budget effect range
         prop_u32(0x8A2602B8, ICON_PNG_IID),                          # ItemIcon
         prop_u32(0x8A2602B9, 0x00000300),                            # ItemOrder
-        prop_u32(0xEA260589, LOT_EXEMPLAR_IID),                      # LotConfig link
-        prop_u32(0xC9B93A56, 0xEA5EC59F),                            # Landmark query UI key (Maxis default)
+        prop_u32_list(0x8A416A99, [TID_LTEXT, META_GID, NAME_LTEXT_IID]),  # UserVisibleNameKey
+        prop_u32_list(0xAA1DD396, [0x0000150A, 0x00001920, 0x00001935]),   # OccupantGroups = Landmarks (no unlock gate)
+        prop_u32(0xC8ED2D84, 12),                                    # WaterConsumed
+        prop_u32(0xC9B93A56, 0x6A5EC589),                            # Landmark query UI key (same as Maxis Big Ben)
+        prop_u32_list(0xCA416AB5, [TID_LTEXT, META_GID, DESC_LTEXT_IID]),  # ItemDescriptionKey
+        prop_u32(0xEA260589, LOT_EXEMPLAR_IID),                      # PlopLotConfig link (found in Group 0xA8FBD372)
+        prop_s64_list(0xEA54D286, [120]),                            # BudgetItemCost (monthly maintenance)
     ]
 
     db = DBPFWriter()
-    db.add(TID_EXEMPLAR, META_GID, BLDG_EXEMPLAR_IID, build_eqzb(LANDMARK_COHORT, bldg_props))
+    db.add(TID_EXEMPLAR, BLDG_GID, BLDG_EXEMPLAR_IID, build_eqzb(LANDMARK_COHORT, bldg_props))
     db.add(TID_LTEXT, META_GID, NAME_LTEXT_IID, encode_ltext(name_text))
     db.add(TID_LTEXT, META_GID, DESC_LTEXT_IID, encode_ltext(desc_text))
     db.add(TID_PNG, 0x6A386D26, ICON_PNG_IID, icon_path.read_bytes())
@@ -261,57 +263,59 @@ def build_sc4desc(icon_path: Path):
 
 
 def build_sc4lot():
-    """Build 2x2 ploppable GalataKulesi.SC4Lot referencing the Building Exemplar.
-    GrowthStage=0xFF / ZoneTypes=none so it NEVER auto-grows."""
+    """Build 2x2 ploppable GalataKulesi.SC4Lot matching Maxis Big Ben/Taj Mahal structure."""
     out_lot = SC4_OUT / "GalataKulesi.SC4Lot"
-    # LotConfigPropertyLotObject (0x88EDC900): Building centered at (16.0, 0.0, 16.0) on 32x32m lot
-    # Coordinates in SC4 LotConfig use 0x100000 (1,048,576) fixed-point per meter.
+    # SC4 LotConfig uses 0x100000 (1,048,576) fixed-point units per 16m TILE (i.e. 0x10000 per meter).
+    TILE = 0x00100000
+
     def fp(m: float) -> int:
-        return int(round(m * 0x100000))
+        return int(round(m * (TILE / 16.0)))
 
     lot_obj_building = [
         0x00000000,   # Type 0 = Building
         0x00000000,   # Level
-        0x00000000,   # Orientation (0=South)
-        fp(16.0),     # X
+        0x00000002,   # Orientation (2=South, matching Maxis Big Ben)
+        fp(16.0),     # X center of 2x2 lot (0x00100000)
         fp(0.0),      # Y
-        fp(16.0),     # Z
-        fp(0.0),      # MinX
-        fp(0.0),      # MinZ
-        fp(32.0),     # MaxX
-        fp(32.0),     # MaxZ
+        fp(16.0),     # Z center of 2x2 lot (0x00100000)
+        0x00000CCC,   # MinX
+        0x00000CCC,   # MinZ
+        0x001FF333,   # MaxX (2 tiles - small margin)
+        0x001FF333,   # MaxZ
         0x00000000,   # Usage
-        0x00000000,   # Object ID
+        0x9B4001A0,   # Unique Object ID
         BLDG_EXEMPLAR_IID,
-    ]
-    # Base overlay texture (Maxis standard plaza concrete/paving fallback underneath plaza mesh)
-    lot_obj_base = [
-        0x00000002,   # Type 2 = Texture
-        0x00000000, 0x00000000,
-        fp(16.0), fp(0.0), fp(16.0),
-        fp(0.0), fp(0.0), fp(32.0), fp(32.0),
-        0x00000000, 0x00000000,
-        0x25273000,   # Standard Maxis plaza base texture IID
     ]
 
     lot_props = [
         prop_u32(0x00000010, 0x10),                                  # ExemplarType = LotConfigurations
         prop_str(0x00000020, "Kara_GalataKulesi_2x2_LandmarkLot"),   # ExemplarName
+        prop_u8(0x27812837, 0x01),                                   # GrowthStage = 1 (matching Maxis landmark lots)
+        prop_u8(0x4A4A88F0, 0x08),                                   # LotConfigPropertyVersion (matching Maxis)
+        prop_u8(0x88EDC789, 0x02),                                   # LotConfigPropertyPriority (matching Maxis)
         prop_u8_list(0x88EDC790, [2, 2]),                            # LotConfigPropertySize (2x2 tiles)
-        prop_u8(0x88EDC791, 0x04),                                   # LotConfigPropertyFamily
-        prop_u8(0x88EDC792, 0xFF),                                   # GrowthStage = Ploppable only (never grows)
-        prop_u8_list(0x88EDC793, [0x0F]),                            # ZoneTypes = None (ploppable)
-        prop_u8_list(0x88EDC795, [0x01, 0x02, 0x03]),                # WealthTypes
-        prop_u8_list(0x88EDC796, [0x00]),                            # PurposeTypes = None
-        prop_bool(0x88EDC79B, False),                                # Road-required? No
-        prop_u32(0x88EDC798, 0x00000000),                            # MaxSlopeBeforeLotFoundation
+        prop_u8_list(0x88EDC793, [0x0F]),                            # ZoneTypes = Ploppable (0x0F)
+        prop_u8(0x88EDC795, 0x00),                                   # WealthTypes = 0 (single UINT8, matching Maxis)
+        prop_u8(0x88EDC796, 0x00),                                   # PurposeTypes = 0 (single UINT8, matching Maxis)
         prop_u32_list(0x88EDC900, lot_obj_building),                 # Building placement
-        prop_u32_list(0x88EDC901, lot_obj_base),                     # Base ground texture
-        prop_u32_list(0x8A416A99, [TID_LTEXT, META_GID, NAME_LTEXT_IID]),
     ]
 
+    # 4 base texture tiles covering the full 2x2 lot (Maxis plaza paving 0x25273000)
+    idx = 0
+    for row in range(2):
+        for col in range(2):
+            left, top = col * TILE, row * TILE
+            lot_props.append(prop_u32_list(0x88EDC901 + idx, [
+                0x00000002, 0x00000000, 0x00000000,
+                left + TILE // 2, 0, top + TILE // 2,
+                left, top, left + TILE, top + TILE,
+                0x00000000, 0x9B4001B0 + idx,
+                0x25273000,
+            ]))
+            idx += 1
+
     db = DBPFWriter()
-    db.add(TID_EXEMPLAR, META_GID, LOT_EXEMPLAR_IID, build_eqzb(LOT_COHORT, lot_props))
+    db.add(TID_EXEMPLAR, LOT_GID, LOT_EXEMPLAR_IID, build_eqzb(LOT_COHORT, lot_props))
     db.write(out_lot)
     print(f"[SC4Lot] Built {out_lot} ({out_lot.stat().st_size:,} bytes)")
     return out_lot
