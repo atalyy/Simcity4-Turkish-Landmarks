@@ -1,0 +1,19 @@
+# Local tools & caches
+tools/
+*.tmp.png
+*.blend1
+__pycache__/
+*.pyc
+
+# Do not commit original copyrighted game files
+game_extracts/
+*.dat
+
+# Build artifacts (published via GitHub Releases)
+dist/
+build_tmp/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
